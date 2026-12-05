@@ -43,6 +43,9 @@
             android:name=".CrearGrupo"
             android:exported="false" />
         <activity
+            android:name=".ImportarTeams"
+            android:exported="false" />
+        <activity
             android:name=".Materias"
             android:exported="false" />
         <activity

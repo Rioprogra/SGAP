@@ -58,6 +58,9 @@ class Inicio : AppCompatActivity() {
         lvTareas = findViewById(R.id.lvTareas)
         txtVacio = findViewById(R.id.txtVacio)
         txtResumen = findViewById(R.id.txtResumen)
+        findViewById<View>(R.id.btnImportarTeams).setOnClickListener {
+            startActivity(Intent(this, ImportarTeams::class.java))
+        }
         puntoAviso = findViewById(R.id.puntoAviso)
         tarjetaDia = findViewById(R.id.tarjetaDia)
         tarjetaDia.setOnClickListener { startActivity(Intent(this, Horario::class.java)) }

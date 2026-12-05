@@ -63,6 +63,10 @@ class Pendientes : AppCompatActivity() {
             startActivity(Intent(this, NuevaTarea::class.java))
         }
 
+        findViewById<TextView>(R.id.btnImportarTeams).setOnClickListener {
+            startActivity(Intent(this, ImportarTeams::class.java))
+        }
+
         chips = listOf(
             findViewById(R.id.chipTodas), findViewById(R.id.chipTarea),
             findViewById(R.id.chipExamen), findViewById(R.id.chipProyecto),

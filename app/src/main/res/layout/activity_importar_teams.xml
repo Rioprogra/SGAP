@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pantalla"
+    android:fitsSystemWindows="true"
+    tools:context=".ImportarTeams">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/EncabezadoBarra">
+
+        <TextView
+            android:id="@+id/btnRegresar"
+            style="@style/Regresar" />
+
+        <TextView
+            style="@style/TituloBarra"
+            android:text="Importar de Teams" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tarjeta"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    style="@style/TituloSeccion"
+                    android:layout_width="match_parent"
+                    android:text="Trae tus tareas de Microsoft Teams" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="En Teams abre Tareas, toma captura de la lista de pendientes y elígela aquí. Gemini encuentra cada tarea con su materia y fecha de entrega."
+                    android:textColor="@color/texto_suave"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnElegirCaptura"
+                    style="@style/BotonPrimario"
+                    android:layout_marginTop="16dp"
+                    android:text="Elegir captura de Teams" />
+
+                <TextView
+                    style="@style/Etiqueta"
+                    android:layout_marginTop="20dp"
+                    android:text="O pega el texto de tus tareas" />
+
+                <EditText
+                    android:id="@+id/txtPegado"
+                    style="@style/Campo"
+                    android:gravity="top"
+                    android:hint="Copia la lista de Tareas de Teams y pégala aquí"
+                    android:inputType="textMultiLine"
+                    android:minHeight="112dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLeerTexto"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:text="Leer texto con Gemini"
+                    android:textAllCaps="false" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:maxHeight="260dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/txtEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textColor="@color/texto"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/contResultado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <Button
+                android:id="@+id/btnAgregar"
+                style="@style/BotonPrimario"
+                android:layout_marginTop="16dp"
+                android:text="Agregar tareas"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pantallaCargando"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_pantalla"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="96dp"
+            android:layout_height="96dp">
+
+            <ProgressBar
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/primario" />
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chispa"
+                android:tint="@color/primario" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-black"
+            android:text="Gemini está leyendo tus tareas"
+            android:textColor="@color/texto"
+            android:textSize="20sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Buscando títulos, materias y fechas de entrega..."
+            android:textColor="@color/texto_suave"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/btnCancelar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:padding="12dp"
+            android:text="Cancelar"
+            android:textColor="@color/primario"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

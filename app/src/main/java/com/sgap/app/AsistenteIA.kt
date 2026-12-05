@@ -182,6 +182,70 @@ object AsistenteIA {
         return HorarioLeido(json.optString("grupo"), json.optString("escuela"), materias, clases)
     }
 
+    fun instruccionesTeams(): String {
+        val hoy = SimpleDateFormat("yyyy-MM-dd EEEE", Locale("es", "MX")).format(Date())
+        val materias = ListaMaterias.materias.map { it.nombre }.distinctBy { ListaHorario.clave(it) }
+        return """
+            Eres un lector de tareas de Microsoft Teams (sección Tareas o Assignments) de un alumno universitario.
+            Recibes una captura de pantalla o un texto copiado de Teams. Hoy es $hoy.
+            Encuentra cada tarea pendiente y regresa SOLO un JSON con esta forma exacta:
+            {"tareas": [{"titulo": "Práctica 3", "tipo": "Tarea", "fecha": "2026-12-09", "materia": "Aplicaciones Web", "descripcion": "Entregar en Teams"}]}
+            Reglas: tipo es Tarea, Examen o Proyecto (examen, quiz o cuestionario es Examen; proyecto o entregable final es Proyecto).
+            fecha es la fecha de entrega en formato yyyy-MM-dd. Si dice mañana, hoy, el lunes o "vence el 9 dic", calcúlala a partir de hoy.
+            Si no tiene fecha, usa la fecha de dentro de 7 días.
+            materia debe ser exactamente uno de estos nombres si el nombre del equipo o clase de Teams se parece: ${materias.joinToString(", ")}.
+            Si no se parece a ninguno, pon el nombre de la clase tal como aparece en Teams.
+            descripcion es una frase corta con los puntos o instrucciones si se ven; si no, "Importada de Teams".
+            No incluyas tareas que ya dicen Entregada, Devuelta o Completada. No inventes tareas.
+        """.trimIndent()
+    }
+
+    suspend fun leerTareasTeams(imagen: Bitmap?, texto: String): List<TareaLeida> {
+        val intentos = listOf(modeloHorarioRapido, modeloHorario, modeloHorarioRapido)
+        var ultimoError: Exception = IllegalStateException("Gemini no regresó respuesta")
+        for (i in intentos.indices) {
+            if (i > 0) delay(1500L * i)
+            try {
+                val respuesta = withTimeout(60000) {
+                    intentos[i].generateContent(
+                        content {
+                            if (imagen != null) image(imagen)
+                            if (texto.isNotBlank()) text("Texto copiado de Teams:\n$texto")
+                            text(instruccionesTeams())
+                        }
+                    )
+                }
+                val limpio = (respuesta.text ?: "").trim()
+                    .removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
+                if (limpio.isEmpty()) throw IllegalStateException("Gemini no regresó respuesta")
+                val lista = JSONObject(limpio).optJSONArray("tareas") ?: JSONArray()
+                val leidas = mutableListOf<TareaLeida>()
+                val formato = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                for (j in 0 until lista.length()) {
+                    val t = lista.getJSONObject(j)
+                    val titulo = t.optString("titulo").trim()
+                    if (titulo.length < 3) continue
+                    val fecha = try {
+                        formato.parse(t.optString("fecha"))?.time
+                    } catch (e: Exception) {
+                        null
+                    } ?: (System.currentTimeMillis() + 7 * 86400000L)
+                    val tipo = t.optString("tipo").let { if (it == "Examen" || it == "Proyecto") it else "Tarea" }
+                    leidas.add(TareaLeida(titulo, tipo, fecha, t.optString("materia").trim(), t.optString("descripcion").trim()))
+                }
+                return leidas
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                ultimoError = e
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                ultimoError = e
+                if (!esFallaTemporal(e) && e !is org.json.JSONException) throw e
+            }
+        }
+        throw ultimoError
+    }
+
     fun horaConCeros(hora: String): String {
         val partes = hora.trim().split(":")
         if (partes.size < 2) return hora.trim()
