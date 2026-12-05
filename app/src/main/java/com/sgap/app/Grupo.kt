@@ -42,7 +42,22 @@ class Grupo : AppCompatActivity() {
             startActivity(intent)
         }
 
-        findViewById<TextView>(R.id.btnAgregar).setOnClickListener { dialogoUnirseConCodigo() }
+        findViewById<TextView>(R.id.btnAgregar).setOnClickListener {
+            if (Usuario.puedeCrearGrupos()) {
+                AlertDialog.Builder(this)
+                    .setTitle("Grupos")
+                    .setItems(arrayOf("Crear grupo nuevo", "Unirme con código")) { _, opcion ->
+                        if (opcion == 0) {
+                            startActivity(Intent(this, CrearGrupo::class.java))
+                        } else {
+                            dialogoUnirseConCodigo()
+                        }
+                    }
+                    .show()
+            } else {
+                dialogoUnirseConCodigo()
+            }
+        }
 
         findViewById<Button>(R.id.btnCargarHorario).setOnClickListener {
             val grupo = grupoActual ?: return@setOnClickListener
@@ -57,6 +72,14 @@ class Grupo : AppCompatActivity() {
         super.onResume()
         mostrar()
         recargar()
+        pintarBotonAgregar()
+        BaseDatos.cargarPerfil { pintarBotonAgregar() }
+    }
+
+    fun pintarBotonAgregar() {
+        val boton = findViewById<TextView>(R.id.btnAgregar)
+        boton.text = if (Usuario.puedeCrearGrupos()) "Crear o unirme" else "Unirme con código"
+        boton.contentDescription = boton.text
     }
 
     fun recargar() {
