@@ -82,7 +82,7 @@ object CalendarioOutlook {
                 dentro && linea.startsWith("DTSTART") -> fecha = fechaDe(linea.substringAfter(":"))
             }
         }
-        return eventos.sortedBy { it.fecha }
+        return eventos.distinctBy { ListaHorario.clave(it.titulo) + "|" + it.fecha / 86400000L }.sortedBy { it.fecha }
     }
 
     fun fechaDe(valor: String): Long? {
