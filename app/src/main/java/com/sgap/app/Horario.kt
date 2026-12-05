@@ -1,13 +1,18 @@
 package com.sgap.app
 
 import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import android.widget.ListView
 import android.widget.TextView
+import android.widget.Toast
 import android.graphics.Color
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import java.util.Calendar
 
@@ -62,6 +67,15 @@ class Horario : AppCompatActivity() {
             }
         }
 
+        lvClases.setOnItemLongClickListener { _, _, position, _ ->
+            val clase = clasesDelDia[position]
+            AvisoClases.probar(this, clase, 10)
+            Toast.makeText(this, "Aviso de prueba de ${clase.materia} en 10 segundos", Toast.LENGTH_SHORT).show()
+            true
+        }
+
+        pedirAlarmasExactas()
+
         findViewById<TextView>(R.id.btnMaterias).setOnClickListener {
             startActivity(Intent(this, Materias::class.java))
         }
@@ -72,6 +86,34 @@ class Horario : AppCompatActivity() {
             mostrarClases()
             AvisoClases.programarTodas(this)
         }
+    }
+
+    fun pedirAlarmasExactas() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        if (AvisoClases.puedeSerExacto(this)) return
+        val preferencias = getSharedPreferences("avisos_clases_permiso", MODE_PRIVATE)
+        if (preferencias.getBoolean("preguntado", false)) return
+        preferencias.edit().putBoolean("preguntado", true).apply()
+
+        AlertDialog.Builder(this)
+            .setTitle("Avisos de tus clases")
+            .setMessage("Para avisarte ${AvisoClases.MINUTOS_ANTES} minutos antes de cada clase a la hora exacta, permite las alarmas y recordatorios para StudyGest.")
+            .setPositiveButton("Permitir") { _, _ ->
+                try {
+                    val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+                    intent.data = Uri.parse("package:$packageName")
+                    startActivity(intent)
+                } catch (e: Exception) {
+                    Toast.makeText(this, "Actívalo en Ajustes > Apps > StudyGest", Toast.LENGTH_LONG).show()
+                }
+            }
+            .setNegativeButton("Ahora no", null)
+            .show()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (ListaHorario.clases.isNotEmpty()) AvisoClases.programarTodas(this)
     }
 
     fun mostrarGrupo() {

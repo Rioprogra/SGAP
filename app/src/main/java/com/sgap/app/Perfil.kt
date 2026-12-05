@@ -68,6 +68,7 @@ class Perfil : AppCompatActivity() {
         btnCerrarSesion.setOnClickListener {
             FirebaseAuth.getInstance().signOut()
             WorkManager.getInstance(this).cancelAllWork()
+            AvisoClases.cancelarTodas(this)
             ListaTareas.tareas.clear()
             Usuario.limpiar()
             ListaGrupos.grupos.clear()
