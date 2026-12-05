@@ -285,7 +285,9 @@ class NuevaTarea : AppCompatActivity() {
     fun llenarMaterias() {
         val opciones = mutableListOf("Sin materia")
         for (materia in materias) {
-            opciones.add(materia.nombre)
+            val repetida = materias.count { it.nombre.equals(materia.nombre, true) } > 1
+            val grupo = ListaGrupos.grupos.firstOrNull { it.id == materia.idGrupo }?.nombre
+            opciones.add(if (repetida && grupo != null) "${materia.nombre} · $grupo" else materia.nombre)
         }
         val adaptador = ArrayAdapter(this, android.R.layout.simple_spinner_item, opciones)
         adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
