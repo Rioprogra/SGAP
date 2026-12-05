@@ -100,7 +100,7 @@ class Pendientes : AppCompatActivity() {
     fun llenarFiltroMateria() {
         val opciones = mutableListOf("Todas las materias")
         for (materia in ListaMaterias.materias) {
-            if (!opciones.any { it.equals(materia.nombre, true) }) opciones.add(materia.nombre)
+            if (!opciones.any { ListaHorario.clave(it) == ListaHorario.clave(materia.nombre) }) opciones.add(materia.nombre)
         }
         val adaptador = ArrayAdapter(this, android.R.layout.simple_spinner_item, opciones)
         adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
@@ -118,7 +118,7 @@ class Pendientes : AppCompatActivity() {
     }
 
     fun pasaFiltro(tarea: Tarea): Boolean {
-        if (idMateriaFiltro != null && !tarea.nombreMateria().equals(idMateriaFiltro, true)) return false
+        if (idMateriaFiltro != null && ListaHorario.clave(tarea.nombreMateria()) != ListaHorario.clave(idMateriaFiltro ?: "")) return false
         return when (filtro) {
             "Vencidas" -> tarea.vencida()
             "Entregadas" -> tarea.completada
