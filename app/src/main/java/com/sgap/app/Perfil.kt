@@ -90,7 +90,10 @@ class Perfil : AppCompatActivity() {
             mostrarNumeros()
             mostrarRol()
         }
-        BaseDatos.cargarPerfil { mostrarRol() }
+        BaseDatos.cargarPerfil {
+            mostrarRol()
+            AvisoRol.revisar(this)
+        }
     }
 
     fun mostrarRol() {

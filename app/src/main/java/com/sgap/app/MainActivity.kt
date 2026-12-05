@@ -91,6 +91,7 @@ class MainActivity : AppCompatActivity() {
         Usuario.iniciarSesion(correo, nombre)
         BaseDatos.asegurarUsuario(Usuario.nombre, correo)
         BaseDatos.cargarPerfil {
+            AvisoRol.revisar(this)
             if (Usuario.perfilCompleto) {
                 startActivity(Intent(this, Inicio::class.java))
             } else {

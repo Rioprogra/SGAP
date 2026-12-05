@@ -20,7 +20,7 @@ object AvisoClases {
 
     fun programarTodas(context: Context) {
         val nuevas = JSONArray()
-        for (clase in ListaHorario.clases) {
+        for (clase in ListaHorario.unicas()) {
             if (clase.idHorario == "") continue
             val dato = JSONObject()
             dato.put("idHorario", clase.idHorario)

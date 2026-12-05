@@ -130,7 +130,7 @@ class Horario : AppCompatActivity() {
         }
 
         clasesDelDia.clear()
-        for (clase in ListaHorario.clases) {
+        for (clase in ListaHorario.unicas()) {
             if (clase.dia == diaElegido) {
                 clasesDelDia.add(clase)
             }

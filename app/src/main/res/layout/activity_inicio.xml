@@ -61,6 +61,93 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/tarjetaDia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_gemini"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/txtEtiquetaClase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.08"
+            android:textColor="@color/sobre_primario_suave"
+            android:textSize="11sp"
+            tools:text="AHORA · 07:00 – 09:00" />
+
+        <TextView
+            android:id="@+id/txtMateriaClase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-black"
+            android:maxLines="1"
+            android:textColor="@color/white"
+            android:textSize="19sp"
+            tools:text="Cálculo de Varias Variables" />
+
+        <TextView
+            android:id="@+id/txtDetalleClase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            tools:text="Salón H105 · termina en 25 min" />
+
+        <TextView
+            android:id="@+id/txtDespuesClase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/sobre_primario_suave"
+            android:textSize="12sp"
+            tools:text="Después: Análisis y Diseño de Software a las 09:00" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:background="#33FFFFFF" />
+
+        <LinearLayout
+            android:id="@+id/btnResumenDia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chispa"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/txtResumenDia"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="4"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                tools:text="Hoy tienes 5 clases, de 07:00 a 14:00, y tienes 2 pendientes." />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"

@@ -7,7 +7,10 @@ import android.os.Build
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.FrameLayout
 import android.widget.ListView
 import android.widget.TextView
@@ -16,6 +19,8 @@ import android.graphics.Color
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -32,6 +37,15 @@ class Inicio : AppCompatActivity() {
 
     var tareasFiltradas = mutableListOf<Tarea>()
 
+    lateinit var tarjetaDia: LinearLayout
+    val reloj = Handler(Looper.getMainLooper())
+    val actualizar = object : Runnable {
+        override fun run() {
+            pintarTarjetaDia()
+            reloj.postDelayed(this, 30000)
+        }
+    }
+    var pidiendoResumen = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +59,13 @@ class Inicio : AppCompatActivity() {
         txtVacio = findViewById(R.id.txtVacio)
         txtResumen = findViewById(R.id.txtResumen)
         puntoAviso = findViewById(R.id.puntoAviso)
+        tarjetaDia = findViewById(R.id.tarjetaDia)
+        tarjetaDia.setOnClickListener { startActivity(Intent(this, Horario::class.java)) }
+        findViewById<LinearLayout>(R.id.btnResumenDia).setOnClickListener {
+            val intent = Intent(this, Asistente::class.java)
+            intent.putExtra("pregunta", "Ayúdame a organizar mi día de hoy con mis clases y pendientes")
+            startActivity(intent)
+        }
         chips = listOf(
             findViewById(R.id.chipPendientes), findViewById(R.id.chipSemana),
             findViewById(R.id.chipVencidas), findViewById(R.id.chipEntregadas)
@@ -97,6 +118,7 @@ class Inicio : AppCompatActivity() {
 
         pintarCampana()
         BaseDatos.cargarNotificaciones { pintarCampana() }
+        BaseDatos.cargarPerfil { AvisoRol.revisar(this) }
 
         BaseDatos.cargarMaterias {
             BaseDatos.cargarTareas(this) { error ->
@@ -105,8 +127,60 @@ class Inicio : AppCompatActivity() {
                 }
                 mostrarTareas()
                 Recordatorios.programarTodas(this)
-                BaseDatos.cargarHorario { AvisoClases.programarTodas(this) }
+                BaseDatos.cargarHorario {
+                    AvisoClases.programarTodas(this)
+                    pintarTarjetaDia()
+                    pedirResumenDia()
+                }
             }
+        }
+        reloj.removeCallbacks(actualizar)
+        reloj.post(actualizar)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        reloj.removeCallbacks(actualizar)
+    }
+
+    fun pintarTarjetaDia() {
+        val estado = ClaseDeHoy.estado()
+        if (estado == null || estado.clase == null) {
+            tarjetaDia.visibility = View.GONE
+            return
+        }
+        tarjetaDia.visibility = View.VISIBLE
+        findViewById<TextView>(R.id.txtEtiquetaClase).text = estado.etiqueta
+        findViewById<TextView>(R.id.txtMateriaClase).text = estado.clase.materia
+        findViewById<TextView>(R.id.txtDetalleClase).text = estado.detalle
+        findViewById<TextView>(R.id.txtDespuesClase).text = estado.despues
+        val resumen = findViewById<TextView>(R.id.txtResumenDia)
+        resumen.text = resumenGuardado() ?: ClaseDeHoy.resumenLocal()
+    }
+
+    fun claveResumen(): String {
+        val fecha = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        return "${BaseDatos.uid()}_${fecha}_${ListaTareas.pendientes()}_${ClaseDeHoy.deHoy().size}"
+    }
+
+    fun resumenGuardado(): String? {
+        return getSharedPreferences("resumen_dia", MODE_PRIVATE).getString(claveResumen(), null)
+    }
+
+    fun pedirResumenDia() {
+        if (pidiendoResumen || resumenGuardado() != null || ListaHorario.clases.isEmpty()) return
+        pidiendoResumen = true
+        val clave = claveResumen()
+        val nombre = Usuario.nombre.split(" ").firstOrNull().orEmpty()
+        lifecycleScope.launch {
+            try {
+                val texto = AsistenteIA.resumenDelDia(nombre)
+                getSharedPreferences("resumen_dia", MODE_PRIVATE).edit().clear().putString(clave, texto).apply()
+                pintarTarjetaDia()
+            } catch (e: Exception) {
+                AsistenteIA.mensajeError(e)
+            }
+            pidiendoResumen = false
         }
     }
 

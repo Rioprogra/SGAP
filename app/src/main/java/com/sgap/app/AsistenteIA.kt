@@ -246,6 +246,15 @@ object AsistenteIA {
         )
     }
 
+    suspend fun resumenDelDia(nombre: String): String {
+        return preguntar(
+            "Eres el asistente de estudio de la app StudyGest. Responde en español, sin markdown ni listas. " +
+                    "Escribe un resumen del día para $nombre en máximo 2 oraciones cortas (menos de 170 caracteres en total): " +
+                    "menciona su primera clase o la siguiente y el pendiente más urgente, y termina con un consejo concreto. " +
+                    "No saludes.\n" + ClaseDeHoy.resumenParaGemini() + "\n" + resumenPendientes()
+        )
+    }
+
     fun reiniciarChat() {
         chat = null
     }
@@ -257,7 +266,7 @@ object AsistenteIA {
                     text(
                         "Eres el asistente de estudio de la app StudyGest. Responde siempre en español, " +
                                 "de forma breve y amable, sin markdown. Ayuda con organización, tareas y técnicas de estudio.\n" +
-                                resumenPendientes()
+                                ClaseDeHoy.resumenParaGemini() + "\n" + resumenPendientes()
                     )
                 },
                 content(role = "model") { text("Entendido, estoy listo para ayudarte.") }
