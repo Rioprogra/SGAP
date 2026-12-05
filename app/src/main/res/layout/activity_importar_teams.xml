@@ -89,6 +89,55 @@
                     android:textAllCaps="false" />
             </LinearLayout>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_tarjeta"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    style="@style/TituloSeccion"
+                    android:layout_width="match_parent"
+                    android:text="Sincroniza tu calendario de Outlook" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Teams pone las tareas en tu calendario de Outlook. Pega el enlace ICS de tu calendario publicado y StudyGest trae las entregas de los próximos 60 días."
+                    android:textColor="@color/texto_suave"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/txtEnlace"
+                    style="@style/Campo"
+                    android:layout_marginTop="12dp"
+                    android:hint="https://outlook.office365.com/.../calendar.ics"
+                    android:inputType="textUri"
+                    android:maxLines="2" />
+
+                <Button
+                    android:id="@+id/btnSincronizar"
+                    style="@style/BotonPrimario"
+                    android:layout_marginTop="12dp"
+                    android:text="Sincronizar calendario" />
+
+                <TextView
+                    android:id="@+id/btnComoEnlace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:padding="8dp"
+                    android:text="¿Cómo obtengo el enlace?"
+                    android:textColor="@color/primario"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
             <ImageView
                 android:id="@+id/imgFoto"
                 android:layout_width="match_parent"

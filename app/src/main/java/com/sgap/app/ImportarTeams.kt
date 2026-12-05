@@ -74,6 +74,32 @@ class ImportarTeams : AppCompatActivity() {
         }
         btnAgregar.setOnClickListener { agregar() }
 
+        val txtEnlace = findViewById<EditText>(R.id.txtEnlace)
+        txtEnlace.setText(CalendarioOutlook.enlace(this))
+        findViewById<Button>(R.id.btnSincronizar).setOnClickListener {
+            val enlace = txtEnlace.text.toString().trim()
+            if (!enlace.contains(".ics", true) || !(enlace.startsWith("http", true) || enlace.startsWith("webcal", true))) {
+                txtEnlace.error = "Pega el enlace ICS de tu calendario de Outlook"
+            } else {
+                CalendarioOutlook.guardarEnlace(this, enlace)
+                imgFoto.visibility = View.GONE
+                sincronizar(enlace)
+            }
+        }
+        findViewById<TextView>(R.id.btnComoEnlace).setOnClickListener {
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Enlace de tu calendario")
+                .setMessage(
+                    "1. En la computadora entra a outlook.office.com con tu correo de la UTCJ.\n" +
+                            "2. Toca el engrane (Configuración) > Calendario > Calendarios compartidos.\n" +
+                            "3. En Publicar un calendario elige Calendario y Puede ver todos los detalles, y toca Publicar.\n" +
+                            "4. Copia el enlace ICS y pégalo aquí.\n\n" +
+                            "Las tareas de Teams llegan al calendario cuando el profesor lo activa al crearlas."
+                )
+                .setPositiveButton("Entendido", null)
+                .show()
+        }
+
         BaseDatos.cargarMaterias { }
     }
 
@@ -96,6 +122,38 @@ class ImportarTeams : AppCompatActivity() {
                 mostrarCargando(false)
                 txtEstado.visibility = View.VISIBLE
                 txtEstado.text = "⚠️ " + AsistenteIA.mensajeError(e)
+            }
+        }
+    }
+
+    fun sincronizar(enlace: String) {
+        contResultado.removeAllViews()
+        btnAgregar.visibility = View.GONE
+        txtEstado.visibility = View.GONE
+        mostrarCargando(true)
+        lectura = lifecycleScope.launch {
+            try {
+                val eventos = CalendarioOutlook.descargar(enlace)
+                if (eventos.isEmpty()) {
+                    leidas = listOf()
+                } else {
+                    leidas = try {
+                        AsistenteIA.leerTareasTeams(null, "Eventos del calendario de Outlook del alumno, cada uno con su fecha exacta:\n" +CalendarioOutlook.comoTexto(eventos))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        eventos.map { TareaLeida(it.titulo, "Tarea", it.fecha, "", it.descripcion) }
+                    }
+                }
+                mostrarCargando(false)
+                mostrarResultado()
+                if (eventos.isEmpty()) txtEstado.text = "Tu calendario no tiene entregas en los próximos 60 días."
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                mostrarCargando(false)
+                txtEstado.visibility = View.VISIBLE
+                txtEstado.text = "⚠️ No pude leer el calendario. Revisa que el enlace ICS esté publicado y que tengas internet."
             }
         }
     }
