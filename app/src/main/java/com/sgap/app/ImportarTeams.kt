@@ -134,17 +134,7 @@ class ImportarTeams : AppCompatActivity() {
         lectura = lifecycleScope.launch {
             try {
                 val eventos = CalendarioOutlook.descargar(enlace)
-                if (eventos.isEmpty()) {
-                    leidas = listOf()
-                } else {
-                    leidas = try {
-                        AsistenteIA.leerTareasTeams(null, "Eventos del calendario de Outlook del alumno, cada uno con su fecha exacta:\n" +CalendarioOutlook.comoTexto(eventos))
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        eventos.map { TareaLeida(it.titulo, "Tarea", it.fecha, "", it.descripcion) }
-                    }
-                }
+                leidas = eventos.map { CalendarioOutlook.comoTarea(it) }
                 mostrarCargando(false)
                 mostrarResultado()
                 if (eventos.isEmpty()) txtEstado.text = "Tu calendario no tiene entregas en los próximos 60 días."
@@ -187,6 +177,8 @@ class ImportarTeams : AppCompatActivity() {
         }
         btnAgregar.visibility = View.VISIBLE
         pintarBoton()
+        val desplazable = txtEstado.parent.parent as? android.widget.ScrollView
+        desplazable?.post { desplazable.smoothScrollTo(0, txtEstado.top) }
     }
 
     fun pintarBoton() {

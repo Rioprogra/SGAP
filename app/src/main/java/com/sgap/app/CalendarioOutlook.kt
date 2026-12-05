@@ -106,6 +106,32 @@ object CalendarioOutlook {
         return texto.replace("\\n", " ").replace("\\N", " ").replace("\\,", ",").replace("\\;", ";").replace("\\\\", "\\").trim()
     }
 
+    fun comoTarea(evento: EventoCalendario): TareaLeida {
+        val clave = ListaHorario.clave(evento.titulo)
+        val tipo = when {
+            clave.contains("examen") || clave.contains("quiz") || clave.contains("cuestionario") || clave.contains("parcial") -> "Examen"
+            clave.contains("proyecto") -> "Proyecto"
+            else -> "Tarea"
+        }
+        var titulo = evento.titulo
+        var materia = ""
+        for (m in ListaMaterias.materias.sortedByDescending { it.nombre.length }) {
+            val nombre = ListaHorario.clave(m.nombre)
+            if (nombre.length > 3 && clave.contains(nombre)) {
+                materia = m.nombre
+                val corte = titulo.lastIndexOf(" - ")
+                if (corte > 0 && ListaHorario.clave(titulo.substring(corte + 3)).contains(nombre)) titulo = titulo.substring(0, corte)
+                break
+            }
+        }
+        if (materia.isEmpty() && titulo.contains(" - ")) {
+            materia = titulo.substringAfterLast(" - ").trim()
+            titulo = titulo.substringBeforeLast(" - ").trim()
+        }
+        val descripcion = if (evento.descripcion.isBlank()) "Importada de Outlook" else evento.descripcion
+        return TareaLeida(titulo.trim(), tipo, evento.fecha, materia, descripcion)
+    }
+
     fun comoTexto(eventos: List<EventoCalendario>): String {
         val formato = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
         return eventos.joinToString("\n") {
