@@ -31,7 +31,19 @@ class Perfil : AppCompatActivity() {
 
         txtNombre.text = Usuario.nombre
         txtCorreo.text = Usuario.correo
-        txtIniciales.text = Usuario.iniciales()
+        Usuario.pintarAvatar(txtIniciales)
+
+        findViewById<Button>(R.id.btnEditarPerfil).setOnClickListener {
+            startActivity(Intent(this, EditarPerfil::class.java))
+        }
+
+        findViewById<TextView>(R.id.btnNotificaciones).setOnClickListener {
+            val intent = Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            intent.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
+            startActivity(intent)
+        }
+
+        findViewById<TextView>(R.id.txtVersion).text = "StudyGest " + packageManager.getPackageInfo(packageName, 0).versionName
 
         findViewById<TextView>(R.id.btnAsistentePerfil).setOnClickListener {
             startActivity(Intent(this, Asistente::class.java))
@@ -84,6 +96,7 @@ class Perfil : AppCompatActivity() {
         super.onResume()
         mostrarNumeros()
         mostrarRol()
+        mostrarDatos()
 
         BaseDatos.cargarTareas(this) { mostrarNumeros() }
         BaseDatos.cargarGrupos {
@@ -92,6 +105,7 @@ class Perfil : AppCompatActivity() {
         }
         BaseDatos.cargarPerfil {
             mostrarRol()
+            mostrarDatos()
             AvisoRol.revisar(this)
         }
     }
@@ -110,10 +124,21 @@ class Perfil : AppCompatActivity() {
         } else {
             findViewById<TextView>(R.id.txtGrupo).text = misGrupos.joinToString(" · ")
         }
-        if (Usuario.esAdmin) {
-            findViewById<TextView>(R.id.btnSolicitudes).visibility = View.VISIBLE
-        }
-        findViewById<TextView>(R.id.btnCrearGrupo).visibility = if (Usuario.puedeCrearGrupos()) View.VISIBLE else View.GONE
+        val visibleSolicitudes = if (Usuario.esAdmin) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.btnSolicitudes).visibility = visibleSolicitudes
+        findViewById<View>(R.id.divSolicitudes).visibility = visibleSolicitudes
+        val visibleCrear = if (Usuario.puedeCrearGrupos()) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.btnCrearGrupo).visibility = visibleCrear
+        findViewById<View>(R.id.divCrearGrupo).visibility = visibleCrear
+    }
+
+    fun mostrarDatos() {
+        findViewById<TextView>(R.id.txtNombre).text = Usuario.nombre
+        Usuario.pintarAvatar(findViewById(R.id.txtIniciales))
+        val txtCarrera = findViewById<TextView>(R.id.txtCarrera)
+        val detalle = Usuario.detalleEscolar()
+        txtCarrera.text = detalle
+        txtCarrera.visibility = if (detalle == "") View.GONE else View.VISIBLE
     }
 
     fun mostrarNumeros() {

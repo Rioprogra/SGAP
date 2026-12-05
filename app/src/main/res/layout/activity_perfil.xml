@@ -42,72 +42,116 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_tarjeta"
                 android:elevation="4dp"
-                android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="20dp">
 
-                <TextView
-                    android:id="@+id/txtIniciales"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:background="@drawable/bg_gemini_circulo"
-                    android:elevation="4dp"
-                    android:gravity="center"
-                    android:textColor="@color/sobre_primario"
-                    android:textSize="28sp"
-                    android:fontFamily="sans-serif-black"
-                    tools:text="AL" />
-
-                <TextView
-                    android:id="@+id/txtNombre"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:textColor="@color/texto"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Ana López" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/txtCorreo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/texto_suave"
-                    android:textSize="13sp"
-                    tools:text="20231234@utcj.edu.mx" />
+                    <TextView
+                        android:id="@+id/txtIniciales"
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_gemini_circulo"
+                        android:elevation="4dp"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:textColor="@color/sobre_primario"
+                        android:textSize="24sp"
+                        tools:text="AL" />
 
-                <TextView
-                    android:id="@+id/txtRol"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:background="@drawable/bg_etiqueta"
-                    android:backgroundTint="@color/acento_violeta_suave"
-                    android:paddingStart="10dp"
-                    android:paddingTop="3dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="3dp"
-                    android:textColor="@color/acento_violeta"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    tools:text="Alumno" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/txtGrupo"
-                    android:layout_width="wrap_content"
+                        <TextView
+                            android:id="@+id/txtNombre"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/texto"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="Ana López" />
+
+                        <TextView
+                            android:id="@+id/txtCorreo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/texto_suave"
+                            android:textSize="13sp"
+                            tools:text="20231234@utcj.edu.mx" />
+
+                        <TextView
+                            android:id="@+id/txtCarrera"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/texto_suave"
+                            android:textSize="13sp"
+                            android:visibility="gone"
+                            tools:text="Desarrollo de Software · 4.º cuatrimestre"
+                            tools:visibility="visible" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_etiqueta"
-                    android:backgroundTint="@color/secundario_suave"
-                    android:paddingStart="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="4dp"
-                    android:text="Sin grupo"
-                    android:textColor="@color/secundario"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtRol"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_etiqueta"
+                        android:backgroundTint="@color/acento_violeta_suave"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/acento_violeta"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="Alumno" />
+
+                    <TextView
+                        android:id="@+id/txtGrupo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_etiqueta"
+                        android:backgroundTint="@color/secundario_suave"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="Sin grupo"
+                        android:textColor="@color/secundario"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEditarPerfil"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:text="Editar mis datos"
+                    android:textAllCaps="false"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_editar"
+                    app:iconGravity="textStart" />
             </LinearLayout>
 
             <LinearLayout
@@ -117,8 +161,8 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
-                    style="@style/Dato"
-                    android:id="@+id/datoPendientes">
+                    android:id="@+id/datoPendientes"
+                    style="@style/Dato">
 
                     <TextView
                         android:id="@+id/txtNumPendientes"
@@ -157,163 +201,113 @@
             </LinearLayout>
 
             <TextView
-                android:id="@+id/btnMisPendientes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tarjeta"
-                android:drawableStart="@drawable/ic_lista"
-                android:drawableEnd="@drawable/ic_flecha"
-                android:drawablePadding="14dp"
-                android:drawableTint="@color/primario"
-                android:elevation="2dp"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="18dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="18dp"
-                android:text="Mis pendientes"
-                android:textColor="@color/texto"
-                android:textSize="15sp" />
+                style="@style/SeccionPerfil"
+                android:text="MI ACTIVIDAD" />
 
-            <TextView
-                android:id="@+id/btnProgreso"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tarjeta"
-                android:drawableStart="@drawable/ic_grafica"
-                android:drawableEnd="@drawable/ic_flecha"
-                android:drawablePadding="14dp"
-                android:drawableTint="@color/primario"
-                android:elevation="2dp"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="18dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="18dp"
-                android:text="Progreso por materia"
-                android:textColor="@color/texto"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/btnCrearGrupo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tarjeta"
-                android:drawableStart="@drawable/ic_horario"
-                android:drawableEnd="@drawable/ic_flecha"
-                android:drawablePadding="14dp"
-                android:drawableTint="@color/primario"
-                android:elevation="2dp"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="18dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="18dp"
-                android:text="Crear grupo con foto del horario"
-                android:textColor="@color/texto"
-                android:textSize="15sp"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/btnCambiarPerfil"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tarjeta"
-                android:drawableStart="@drawable/ic_perfil"
-                android:drawableEnd="@drawable/ic_flecha"
-                android:drawablePadding="14dp"
-                android:drawableTint="@color/primario"
-                android:elevation="2dp"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="18dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="18dp"
-                android:text="Cambiar mi rol o grupo"
-                android:textColor="@color/texto"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/btnSolicitudes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tarjeta"
-                android:drawableStart="@drawable/ic_grupo"
-                android:drawableEnd="@drawable/ic_flecha"
-                android:drawablePadding="14dp"
-                android:drawableTint="@color/primario"
-                android:elevation="2dp"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="18dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="18dp"
-                android:text="Solicitudes de rol"
-                android:textColor="@color/texto"
-                android:textSize="15sp"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/btnAsistentePerfil"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tarjeta"
-                android:drawableStart="@drawable/ic_chispa"
-                android:drawableEnd="@drawable/ic_flecha"
-                android:drawablePadding="14dp"
-                android:drawableTint="@color/primario"
-                android:elevation="2dp"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="18dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="18dp"
-                android:text="Asistente IA con Gemini"
-                android:textColor="@color/texto"
-                android:textSize="15sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tarjeta"
-                android:elevation="2dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingTop="6dp"
-                android:paddingEnd="12dp"
-                android:paddingBottom="6dp">
+            <LinearLayout style="@style/TarjetaPerfil">
 
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:drawableStart="@drawable/ic_luna"
-                    android:drawablePadding="14dp"
-                    android:drawableTint="@color/primario"
-                    android:gravity="center_vertical"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="Modo oscuro"
-                    android:textColor="@color/texto"
-                    android:textSize="15sp" />
+                    android:id="@+id/btnMisPendientes"
+                    style="@style/FilaPerfil"
+                    android:drawableStart="@drawable/ic_lista"
+                    android:text="Mis pendientes" />
 
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/swModoOscuro"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                <View style="@style/DivisorPerfil" />
+
+                <TextView
+                    android:id="@+id/btnProgreso"
+                    style="@style/FilaPerfil"
+                    android:drawableStart="@drawable/ic_grafica"
+                    android:text="Progreso por materia" />
+
+                <View style="@style/DivisorPerfil" />
+
+                <TextView
+                    android:id="@+id/btnAsistentePerfil"
+                    style="@style/FilaPerfil"
+                    android:drawableStart="@drawable/ic_chispa"
+                    android:text="Asistente IA con Gemini" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SeccionPerfil"
+                android:text="GRUPO Y ROL" />
+
+            <LinearLayout style="@style/TarjetaPerfil">
+
+                <TextView
+                    android:id="@+id/btnCambiarPerfil"
+                    style="@style/FilaPerfil"
+                    android:drawableStart="@drawable/ic_perfil"
+                    android:text="Cambiar mi rol o grupo" />
+
+                <View
+                    android:id="@+id/divCrearGrupo"
+                    style="@style/DivisorPerfil"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btnCrearGrupo"
+                    style="@style/FilaPerfil"
+                    android:drawableStart="@drawable/ic_horario"
+                    android:text="Crear grupo con foto del horario"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/divSolicitudes"
+                    style="@style/DivisorPerfil"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btnSolicitudes"
+                    style="@style/FilaPerfil"
+                    android:drawableStart="@drawable/ic_grupo"
+                    android:text="Solicitudes de rol"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SeccionPerfil"
+                android:text="PREFERENCIAS" />
+
+            <LinearLayout style="@style/TarjetaPerfil">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:drawableStart="@drawable/ic_luna"
+                        android:drawablePadding="14dp"
+                        android:drawableTint="@color/primario"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center_vertical"
+                        android:text="Modo oscuro"
+                        android:textColor="@color/texto"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swModoOscuro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <View style="@style/DivisorPerfil" />
+
+                <TextView
+                    android:id="@+id/btnNotificaciones"
+                    style="@style/FilaPerfil"
+                    android:drawableStart="@drawable/ic_notificacion"
+                    android:text="Notificaciones" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -330,6 +324,16 @@
                 app:iconGravity="textStart"
                 app:iconTint="@color/error"
                 app:strokeColor="@color/error" />
+
+            <TextView
+                android:id="@+id/txtVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:textColor="@color/texto_suave"
+                android:textSize="12sp"
+                tools:text="StudyGest 1.0" />
         </LinearLayout>
     </ScrollView>
 

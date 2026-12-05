@@ -10,6 +10,9 @@ object Usuario {
     var idGrupo = ""
     var perfilCompleto = false
     var esAdmin = false
+    var carrera = ""
+    var cuatrimestre = 0
+    var colorAvatar = ""
 
     fun iniciarSesion(correoUsuario: String, nombreFirebase: String?) {
         correo = correoUsuario
@@ -53,5 +56,28 @@ object Usuario {
         idGrupo = ""
         perfilCompleto = false
         esAdmin = false
+        carrera = ""
+        cuatrimestre = 0
+        colorAvatar = ""
+    }
+
+    fun detalleEscolar(): String {
+        var texto = carrera
+        if (cuatrimestre > 0) {
+            if (texto != "") texto += " · "
+            texto += "$cuatrimestre.º cuatrimestre"
+        }
+        return texto
+    }
+
+    fun pintarAvatar(vista: android.widget.TextView) {
+        vista.text = iniciales()
+        if (colorAvatar.startsWith("#")) {
+            vista.setBackgroundResource(R.drawable.bg_circulo)
+            vista.backgroundTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor(colorAvatar))
+        } else {
+            vista.setBackgroundResource(R.drawable.bg_gemini_circulo)
+            vista.backgroundTintList = null
+        }
     }
 }

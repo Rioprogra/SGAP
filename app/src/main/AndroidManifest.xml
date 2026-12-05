@@ -46,6 +46,9 @@
             android:name=".ImportarTeams"
             android:exported="false" />
         <activity
+            android:name=".EditarPerfil"
+            android:exported="false" />
+        <activity
             android:name=".Materias"
             android:exported="false" />
         <activity

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pantalla"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".EditarPerfil">
+
+    <LinearLayout style="@style/EncabezadoBarra">
+
+        <TextView
+            android:id="@+id/btnRegresar"
+            style="@style/Regresar" />
+
+        <TextView
+            style="@style/TituloBarra"
+            android:text="Editar mis datos" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/txtAvatar"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_gemini_circulo"
+                android:elevation="4dp"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center"
+                android:textColor="@color/sobre_primario"
+                android:textSize="30sp"
+                tools:text="AL" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:text="Color de tu avatar"
+                android:textColor="@color/texto_suave"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:id="@+id/contColores"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:layout_marginTop="24dp"
+                android:text="Nombre completo" />
+
+            <EditText
+                android:id="@+id/txtNombre"
+                style="@style/Campo"
+                android:hint="Tu nombre"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLength="60" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:layout_marginTop="16dp"
+                android:text="Correo institucional" />
+
+            <EditText
+                android:id="@+id/txtCorreo"
+                style="@style/Campo"
+                android:enabled="false"
+                android:textColor="@color/texto_suave" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:layout_marginTop="16dp"
+                android:text="Carrera" />
+
+            <EditText
+                android:id="@+id/txtCarrera"
+                style="@style/Campo"
+                android:hint="Ej. Desarrollo de Software Multiplataforma"
+                android:inputType="textCapWords"
+                android:maxLength="70" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:layout_marginTop="16dp"
+                android:text="Cuatrimestre" />
+
+            <Spinner
+                android:id="@+id/spCuatrimestre"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnGuardar"
+                style="@style/BotonPrimario"
+                android:layout_marginTop="28dp"
+                android:text="Guardar cambios" />
+
+            <TextView
+                android:id="@+id/btnContrasena"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:padding="10dp"
+                android:text="Cambiar contraseña"
+                android:textColor="@color/primario"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -64,9 +64,34 @@ object BaseDatos {
                 Usuario.estadoRol = doc.getString("estado_rol") ?: "APROBADO"
                 Usuario.idGrupo = doc.getString("id_grupo") ?: ""
                 Usuario.perfilCompleto = doc.getBoolean("perfil_completo") ?: false
+                val nombreGuardado = doc.getString("nombre") ?: ""
+                if (nombreGuardado.isNotBlank()) Usuario.nombre = nombreGuardado
+                Usuario.carrera = doc.getString("carrera") ?: ""
+                Usuario.cuatrimestre = (doc.getLong("cuatrimestre") ?: 0L).toInt()
+                Usuario.colorAvatar = doc.getString("color_avatar") ?: ""
                 revisarAdmin(alTerminar)
             }
             .addOnFailureListener { revisarAdmin(alTerminar) }
+    }
+
+    fun guardarDatosPersonales(nombre: String, carrera: String, cuatrimestre: Int, colorAvatar: String, alTerminar: (error: String?) -> Unit) {
+        val datos = hashMapOf<String, Any>(
+            "nombre" to nombre,
+            "carrera" to carrera,
+            "cuatrimestre" to cuatrimestre,
+            "color_avatar" to colorAvatar
+        )
+        db.collection("usuarios").document(uid()).set(datos, SetOptions.merge())
+            .addOnSuccessListener {
+                Usuario.nombre = nombre
+                Usuario.carrera = carrera
+                Usuario.cuatrimestre = cuatrimestre
+                Usuario.colorAvatar = colorAvatar
+                val cambio = com.google.firebase.auth.UserProfileChangeRequest.Builder().setDisplayName(nombre).build()
+                FirebaseAuth.getInstance().currentUser?.updateProfile(cambio)
+                alTerminar(null)
+            }
+            .addOnFailureListener { error -> alTerminar(error.message ?: "No se pudo guardar") }
     }
 
     fun revisarAdmin(alTerminar: () -> Unit) {
