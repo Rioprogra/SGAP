@@ -29,10 +29,7 @@ y cada quien acepta la invitación que le llega por correo.
    Google Play → Finish.
 6. Pulsar **Run ▶**. Crear cuenta en **Regístrate**, configurar el perfil y unirse al
    grupo con el código (DSM41: el que aparece en la pestaña Grupo del jefe de grupo).
-7. **Gemini en un emulador nuevo:** la primera vez Logcat muestra un *debug token*
-   (buscar `DebugAppCheckProvider`). Mandárselo al administrador para que lo agregue en
-   Firebase → App Check → StudyGest Android → ⋮ → Administrar tokens de depuración.
-   Sin eso, Gemini dice "falta configurar App Check".
+7. Gemini funciona en cualquier emulador o celular sin registrar nada.
 
 Para traer los cambios nuevos después: Git → **Pull** (o el botón de la flechita azul).
 No hace falta tocar `google-services.json`: ya viene en el repositorio.
@@ -92,14 +89,11 @@ Perfil se cierran (`finish()`), así el botón "atrás" siempre regresa a Inicio
 - Usa la **Gemini Developer API** (gratis). El modelo está en `AsistenteIA.MODELO`
   (`gemini-3.5-flash-lite`, gratis y el más rápido) con `ThinkingLevel.MINIMAL` para que
   conteste en pocos segundos. Se usa en la pestaña Gemini (chat) y en Nueva tarea.
-- App Check: el token de depuración del emulador ("Emulador") ya está registrado en la
-  consola. Un celular nuevo genera otro token (búscalo en Logcat) que también hay que agregar.
-- Gradle: `firebase-ai` y `firebase-appcheck-debug` (AI Logic exige App Check).
+- App Check no se usa: en la consola, **App Check → APIs → Firebase AI Logic** debe estar
+  en **No aplicar (Unenforced)** para que Gemini funcione en cualquier celular.
+- Gradle: `firebase-ai`.
 - Activarlo: consola → **AI Services → AI Logic → Get started** → elegir
   **Gemini Developer API**.
-- En el emulador: al usar el botón por primera vez, Logcat muestra un *debug token*
-  (busca `DebugAppCheckProvider`). Cópialo en consola → **Security → App Check →
-  Apps → (menú ⋮) Manage debug tokens → Add**.
 - En Android Studio: **Tools → Firebase → Firebase AI Logic** muestra "Connected".
 
 ## Recordatorios, progreso, modo oscuro y sin conexión
