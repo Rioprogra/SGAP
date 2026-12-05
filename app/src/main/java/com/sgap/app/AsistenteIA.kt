@@ -15,7 +15,7 @@ import com.google.firebase.ai.type.content
 import com.google.firebase.ai.type.generationConfig
 import com.google.firebase.ai.type.thinkingConfig
 import com.google.firebase.appcheck.appCheck
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
+import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -25,7 +25,7 @@ object AsistenteIA {
     const val MODELO = "gemini-3.5-flash-lite"
 
     val modelo by lazy {
-        Firebase.appCheck.installAppCheckProviderFactory(DebugAppCheckProviderFactory.getInstance())
+        Firebase.appCheck.installAppCheckProviderFactory(PlayIntegrityAppCheckProviderFactory.getInstance())
 
         Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
             modelName = MODELO,
@@ -290,7 +290,13 @@ object AsistenteIA {
             detalle.contains("ServiceDisabled", true) ->
                 "Gemini aún no está activado: falta activar Firebase AI Logic en la consola de Firebase."
             detalle.contains("App Check", true) || detalle.contains("appcheck", true) ->
-                "Gemini no está disponible: falta configurar App Check en Firebase."
+                "Gemini no está disponible: falta activar App Check en Firebase " +
+                        "(App Check > Apps > com.sgap.app > Play Integrity)."
+            detalle.contains("playintegrity", true) || detalle.contains("play integrity", true)
+                    || detalle.contains("integrity", true) ->
+                "App Check no pudo validar este dispositivo con Play Integrity. " +
+                        "Verifica que Google Play Services esté actualizado y que el SHA-256 de tu " +
+                        "keystore esté registrado en Firebase."
             detalle.contains("network", true) || detalle.contains("Unable to resolve host", true) || detalle.contains("timeout", true) ->
                 "Sin conexión. Revisa tu internet e inténtalo de nuevo."
             detalle.contains("quota", true) || detalle.contains("429")
